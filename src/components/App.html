@@ -1,0 +1,46 @@
+<div class="page">
+  <header class="container header">
+    <h1>Text Search</h1>
+    <p>Type keywords to search. Matches are highlighted.</p>
+  </header>
+
+  <main class="container">
+    <div class="searchbar">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+        />
+      </svg>
+
+      <input
+        ref="inputEl"
+        v-model="query"
+        placeholder="Search articles (Ctrl/⌘K)"
+        class="input"
+      />
+
+      <button v-if="query" class="clear" @click="clear" aria-label="Clear search">✕</button>
+    </div>
+
+    <div class="meta">
+      <span>{{ results.length }} post{{ results.length === 1 ? '' : 's' }} found</span>
+      <label class="checkbox">
+        <input type="checkbox" v-model="caseSensitive" />
+        Case sensitive
+      </label>
+    </div>
+
+    <ul class="list">
+      <li v-for="a in results" :key="a.id" class="item">
+        <h2 class="title" v-html="highlight(a.title)"></h2>
+        <p class="date">{{ a.date }}</p>
+        <p class="excerpt" v-html="highlight(a.excerpt)"></p>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="container footer">
+    Demo only. No backend required.
+  </footer>
+</div>
